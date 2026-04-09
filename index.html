@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Academy NHS Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --red: #C0392B; --red-light: #F9EBEA; --red-mid: #E74C3C;
+    --purple: #6C3483; --purple-light: #F5EEF8; --purple-mid: #8E44AD;
+    --white: #FFFFFF; --offwhite: #FAF9FB; --gray: #6B7280;
+    --gray-light: #F3F4F6; --dark: #1A1A2E;
+    --border: rgba(108,52,131,0.15);
+    --shadow-sm: 0 2px 8px rgba(108,52,131,0.1);
+    --shadow-md: 0 6px 24px rgba(108,52,131,0.15);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 12px; --radius-sm: 8px;
+  }
+  html, body { height: 100%; font-family: var(--font-body); background: var(--offwhite); color: var(--dark); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white); border-bottom: 2px solid var(--red);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 64px;
+    box-shadow: 0 2px 16px rgba(192,57,43,0.1);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; }
+  .nav-logo {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-family: var(--font-display); font-size: 14px; font-weight: 700;
+    letter-spacing: -0.5px; flex-shrink: 0;
+  }
+  .nav-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--dark); line-height: 1.1; }
+  .nav-sub { font-size: 11px; color: var(--purple); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-link {
+    padding: 6px 14px; border-radius: 20px; font-size: 14px; font-weight: 500;
+    color: var(--gray); cursor: pointer; transition: all 0.2s; border: none; background: none; font-family: var(--font-body);
+  }
+  .nav-link:hover { color: var(--purple); background: var(--purple-light); }
+  .nav-link.active { color: var(--purple); background: var(--purple-light); font-weight: 600; }
+  .nav-btn {
+    padding: 8px 20px; border-radius: 20px; font-size: 14px; font-weight: 600;
+    background: var(--red); color: #fff; border: none; cursor: pointer;
+    transition: all 0.2s; font-family: var(--font-body);
+  }
+  .nav-btn:hover { background: var(--purple); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+
+  /* PAGES */
+  .page { display: none; animation: fadeIn 0.35s ease; min-height: calc(100vh - 64px); }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* HERO */
+  .hero {
+    background: var(--white); padding: 5rem 2.5rem 4rem; text-align: center;
+    border-bottom: 1px solid var(--border); position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(192,57,43,0.07) 0%, transparent 70%); pointer-events: none;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -80px; left: -40px;
+    width: 280px; height: 280px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(108,52,131,0.07) 0%, transparent 70%); pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--purple-light); color: var(--purple);
+    padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1.5rem;
+    border: 1px solid rgba(108,52,131,0.2);
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700; color: var(--dark); line-height: 1.15;
+    max-width: 700px; margin: 0 auto 1.25rem;
+  }
+  .hero h1 span { color: var(--red); }
+  .hero p { font-size: 1.1rem; color: var(--gray); max-width: 560px; margin: 0 auto 2.5rem; line-height: 1.7; }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 12px 28px; background: var(--red); color: #fff;
+    border-radius: 30px; font-size: 15px; font-weight: 600; border: none; cursor: pointer;
+    transition: all 0.22s; font-family: var(--font-body);
+    box-shadow: 0 4px 14px rgba(192,57,43,0.25);
+  }
+  .btn-primary:hover { background: #A93226; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(192,57,43,0.35); }
+  .btn-outline {
+    padding: 12px 28px; background: transparent; color: var(--purple);
+    border: 2px solid var(--purple); border-radius: 30px; font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: all 0.22s; font-family: var(--font-body);
+  }
+  .btn-outline:hover { background: var(--purple); color: #fff; transform: translateY(-2px); }
+
+  /* SECTIONS */
+  .section { padding: 3.5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--purple); margin-bottom: 0.5rem; }
+  .section-title { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: var(--dark); margin-bottom: 0.75rem; }
+  .section-sub { color: var(--gray); font-size: 1rem; margin-bottom: 2.5rem; max-width: 500px; }
+
+  /* TWO COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  @media (max-width: 700px) {
+    .two-col { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero { padding: 3rem 1.25rem; }
+    .section { padding: 2rem 1.25rem; }
+    .dash-layout { grid-template-columns: 1fr; }
+    .dash-sidebar { display: none; }
+  }
+
+  /* PANELS */
+  .panel { background: var(--white); border-radius: var(--radius); border: 1.5px solid var(--border); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .panel-header { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .panel-header h3 { font-size: 15px; font-weight: 600; color: var(--dark); }
+  .panel-header a { font-size: 13px; color: var(--purple); cursor: pointer; text-decoration: none; font-weight: 500; }
+  .panel-header a:hover { text-decoration: underline; }
+
+  .ann-item { padding: 1rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.05); cursor: pointer; transition: background 0.15s; }
+  .ann-item:hover { background: var(--offwhite); }
+  .ann-item:last-child { border-bottom: none; }
+  .ann-tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; margin-bottom: 4px; }
+  .tag-red { background: var(--red-light); color: var(--red); }
+  .tag-purple { background: var(--purple-light); color: var(--purple); }
+  .tag-green { background: #EAF3DE; color: #3B6D11; }
+  .ann-title { font-size: 14px; font-weight: 500; color: var(--dark); margin-bottom: 2px; line-height: 1.4; }
+  .ann-date { font-size: 12px; color: var(--gray); }
+
+  .event-item { padding: 1rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; gap: 12px; cursor: pointer; transition: background 0.15s; }
+  .event-item:hover { background: var(--offwhite); }
+  .event-item:last-child { border-bottom: none; }
+  .event-date-box { width: 44px; height: 44px; border-radius: 10px; background: var(--red); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+  .event-date-box .day { font-size: 16px; font-weight: 700; color: #fff; line-height: 1; }
+  .event-date-box .mo { font-size: 10px; color: rgba(255,255,255,0.85); text-transform: uppercase; letter-spacing: 0.5px; }
+  .event-info h4 { font-size: 14px; font-weight: 500; color: var(--dark); margin-bottom: 3px; }
+  .event-info p { font-size: 12px; color: var(--gray); }
+
+  /* LOGIN */
+  .login-wrap { min-height: calc(100vh - 64px); display: flex; align-items: center; justify-content: center; padding: 2rem; background: var(--offwhite); }
+  .login-card { background: var(--white); border-radius: 18px; border: 1.5px solid var(--border); box-shadow: var(--shadow-md); width: 100%; max-width: 440px; overflow: hidden; }
+  .login-header { background: linear-gradient(135deg, var(--red), var(--purple)); padding: 2.5rem; text-align: center; }
+  .login-logo { width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-family: var(--font-display); font-size: 20px; font-weight: 700; color: #fff; border: 2px solid rgba(255,255,255,0.4); }
+  .login-header h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .login-header p { font-size: 13px; color: rgba(255,255,255,0.8); }
+  .login-body { padding: 2rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+  .form-group input {
+    width: 100%; padding: 11px 14px; border-radius: 10px;
+    border: 1.5px solid var(--border); font-size: 14px; font-family: var(--font-body);
+    color: var(--dark); background: var(--offwhite); transition: border-color 0.2s; outline: none;
+  }
+  .form-group input:focus { border-color: var(--purple); background: var(--white); }
+  .form-group input::placeholder { color: #B0B0B8; }
+  .form-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+  .remember { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--gray); cursor: pointer; }
+  .forgot { font-size: 13px; color: var(--purple); cursor: pointer; font-weight: 500; background: none; border: none; font-family: var(--font-body); }
+  .forgot:hover { text-decoration: underline; }
+  .btn-login { width: 100%; padding: 13px; background: var(--red); color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: var(--font-body); }
+  .btn-login:hover { background: var(--purple); }
+  .login-footer { text-align: center; padding: 1rem 2rem 2rem; font-size: 13px; color: var(--gray); }
+  .login-footer a { color: var(--purple); cursor: pointer; font-weight: 500; }
+  .error-msg { background: var(--red-light); color: var(--red); border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 1rem; border: 1px solid rgba(192,57,43,0.2); display: none; }
+  .success-msg { background: #EAF3DE; color: #3B6D11; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 1rem; border: 1px solid rgba(59,109,17,0.2); display: none; }
+
+  /* INNER PAGES */
+  .inner-hero { background: var(--white); border-bottom: 1px solid var(--border); padding: 3.5rem 2.5rem 3rem; }
+  .inner-hero-inner { max-width: 800px; margin: 0 auto; }
+  .breadcrumb { font-size: 13px; color: var(--gray); margin-bottom: 1rem; display: flex; gap: 6px; align-items: center; }
+  .breadcrumb span { color: var(--purple); cursor: pointer; }
+  .breadcrumb span:hover { text-decoration: underline; }
+  .inner-hero h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; color: var(--dark); margin-bottom: 0.75rem; }
+  .inner-hero h1 em { color: var(--red); font-style: normal; }
+  .inner-hero p { color: var(--gray); font-size: 1.05rem; line-height: 1.7; max-width: 600px; }
+  .content-section { max-width: 900px; margin: 0 auto; padding: 3rem 2.5rem; }
+
+  /* PILLARS */
+  .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 2rem; }
+  .pillar-card { background: var(--white); border-radius: var(--radius); border: 1.5px solid var(--border); padding: 1.75rem; box-shadow: var(--shadow-sm); transition: all 0.22s; }
+  .pillar-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .pillar-num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--red); opacity: 0.25; line-height: 1; margin-bottom: 0.5rem; }
+  .pillar-card h3 { font-size: 16px; font-weight: 600; color: var(--dark); margin-bottom: 0.5rem; }
+  .pillar-card p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+  /* DASHBOARD */
+  .dash-layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 64px); }
+  .dash-sidebar { background: var(--white); border-right: 1.5px solid var(--border); padding: 1.5rem 1rem; }
+  .sidebar-user { padding: 1rem; margin-bottom: 1.5rem; text-align: center; }
+  .user-avatar { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--red), var(--purple)); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px; font-weight: 700; margin: 0 auto 0.75rem; font-family: var(--font-display); }
+  .user-name { font-size: 15px; font-weight: 600; color: var(--dark); }
+  .user-grade { font-size: 12px; color: var(--gray); margin-top: 2px; }
+  .sidebar-nav { list-style: none; }
+  .sidebar-nav li { margin-bottom: 2px; }
+  .sidebar-nav li button { width: 100%; text-align: left; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--gray); border: none; background: none; cursor: pointer; transition: all 0.15s; font-family: var(--font-body); display: flex; align-items: center; gap: 10px; }
+  .sidebar-nav li button:hover { background: var(--offwhite); color: var(--dark); }
+  .sidebar-nav li button.active-tab { background: var(--purple-light); color: var(--purple); font-weight: 600; }
+  .dash-main { padding: 2rem; background: var(--offwhite); }
+  .dash-welcome { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--dark); margin-bottom: 0.25rem; }
+  .dash-sub { font-size: 14px; color: var(--gray); margin-bottom: 2rem; }
+  .dash-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 2rem; }
+  .dash-card { background: var(--white); border-radius: var(--radius); border: 1.5px solid var(--border); padding: 1.25rem; box-shadow: var(--shadow-sm); }
+  .dash-card-label { font-size: 12px; color: var(--gray); font-weight: 500; margin-bottom: 6px; }
+  .dash-card-val { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--dark); }
+  .dash-card-val.red { color: var(--red); }
+  .dash-card-val.purple { color: var(--purple); }
+  .dash-placeholder { background: var(--white); border-radius: var(--radius); border: 1.5px dashed var(--border); padding: 3rem; text-align: center; }
+  .dash-placeholder h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--gray); margin-bottom: 0.5rem; }
+  .dash-placeholder p { font-size: 14px; color: #B0B0C0; }
+
+  /* CONTACT FORM */
+  textarea { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 14px; font-family: var(--font-body); color: var(--dark); background: var(--offwhite); resize: vertical; min-height: 100px; outline: none; transition: border-color 0.2s; }
+  textarea:focus { border-color: var(--purple); background: var(--white); }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: rgba(255,255,255,0.7); text-align: center; padding: 1.5rem; font-size: 13px; }
+  footer strong { color: #fff; }
+  .divider { height: 1px; background: var(--border); margin: 0 2.5rem; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand" onclick="showPage('home')">
+    <div class="nav-logo">CA</div>
+    <div>
+      <div class="nav-title">College Academy</div>
+      <div class="nav-sub">National Honor Society</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" id="nl-home" onclick="showPage('home')">Home</button>
+    <button class="nav-link" id="nl-about" onclick="showPage('about')">About NHS</button>
+    <button class="nav-link" id="nl-pillars" onclick="showPage('pillars')">Pillars</button>
+    <button class="nav-link" id="nl-events" onclick="showPage('events')">Events</button>
+    <button class="nav-link" id="nl-contact" onclick="showPage('contact')">Contact</button>
+  </div>
+  <button class="nav-btn" id="nav-login-btn" onclick="showPage('login')">Student Login</button>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-badge">✦ 2026–2027 Chapter</div>
+    <h1>Welcome to<br><span>National Honor Society</span><br>at College Academy</h1>
+    <p>Recognizing students who demonstrate excellence in scholarship, leadership, service, and character. Your journey to distinction starts here.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('login')">Access Your Account</button>
+      <button class="btn-outline" onclick="showPage('about')">Learn About NHS</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="two-col">
+      <div>
+        <div class="section-label">Updates</div>
+        <div class="section-title" style="font-size:1.5rem;margin-bottom:1.5rem">Announcements</div>
+        <div class="panel">
+          <div class="panel-header"><h3>Latest News</h3><a onclick="showPage('about')">View all →</a></div>
+          <div class="ann-item"><div class="ann-tag tag-red">Urgent</div><div class="ann-title">Spring Induction Ceremony — RSVP by April 14th</div><div class="ann-date">April 4, 2025</div></div>
+          <div class="ann-item"><div class="ann-tag tag-purple">Reminder</div><div class="ann-title">Q3 Service Hours Deadline Approaching</div><div class="ann-date">March 28, 2025</div></div>
+          <div class="ann-item"><div class="ann-tag tag-green">New</div><div class="ann-title">Food Drive Partnership with Second Harvest — Sign Up Now</div><div class="ann-date">March 20, 2025</div></div>
+          <div class="ann-item"><div class="ann-tag tag-purple">Info</div><div class="ann-title">2025–2026 Officer Elections Open for Applications</div><div class="ann-date">March 14, 2025</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Schedule</div>
+        <div class="section-title" style="font-size:1.5rem;margin-bottom:1.5rem">Upcoming Events</div>
+        <div class="panel">
+          <div class="panel-header"><h3>April &amp; May</h3><a onclick="showPage('events')">Full calendar →</a></div>
+          <div class="event-item"><div class="event-date-box"><div class="day">10</div><div class="mo">Apr</div></div><div class="event-info"><h4>General Member Meeting</h4><p>Room 204 · 3:30 PM – 4:15 PM</p></div></div>
+          <div class="event-item"><div class="event-date-box"><div class="day">14</div><div class="mo">Apr</div></div><div class="event-info"><h4>RSVP Deadline — Induction</h4><p>Online Portal · By midnight</p></div></div>
+          <div class="event-item"><div class="event-date-box"><div class="day">19</div><div class="mo">Apr</div></div><div class="event-info"><h4>Food Bank Service Day</h4><p>Second Harvest · 9:00 AM</p></div></div>
+          <div class="event-item"><div class="event-date-box"><div class="day">2</div><div class="mo">May</div></div><div class="event-info"><h4>Spring Induction Ceremony</h4><p>Main Auditorium · 6:30 PM</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><strong>College Academy</strong> National Honor Society · Established 2009 · All rights reserved © 2026–2027</footer>
+</div>
+
+<!-- LOGIN -->
+<div class="page" id="page-login">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo">CA</div>
+        <h2>Member Portal</h2>
+        <p>College Academy NHS — Secure Access</p>
+      </div>
+      <div class="login-body">
+        <div class="error-msg" id="login-error">Incorrect Student ID or password. Please try again.</div>
+        <div class="success-msg" id="login-success">Logging you in…</div>
+        <div class="form-group"><label>Student ID</label><input type="text" id="login-id" placeholder="e.g. CA-2025-0042"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="login-pw" placeholder="Enter your password"></div>
+        <div class="form-row">
+          <label class="remember"><input type="checkbox" style="accent-color:var(--purple)"> Remember me</label>
+          <button class="forgot">Forgot password?</button>
+        </div>
+        <button class="btn-login" onclick="doLogin()">Sign In to Portal</button>
+      </div>
+      <div class="login-footer">Having trouble? <a onclick="showPage('contact')">Contact your advisor</a> for help.</div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="page" id="page-dashboard">
+  <div class="dash-layout">
+    <aside class="dash-sidebar">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="dash-initials">JS</div>
+        <div class="user-name" id="dash-name">Jamie S.</div>
+        <div class="user-grade">Grade 11 · Active Member</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><button class="active-tab" onclick="switchTab(this,'tab-overview')">📊 Overview</button></li>
+        <li><button onclick="switchTab(this,'tab-hours')">⏱ Service Hours</button></li>
+        <li><button onclick="switchTab(this,'tab-dues')">💳 Dues &amp; Status</button></li>
+        <li><button onclick="switchTab(this,'tab-events')">📅 My Events</button></li>
+        <li><button onclick="switchTab(this,'tab-docs')">📄 Documents</button></li>
+        <li><button onclick="switchTab(this,'tab-profile')">👤 My Profile</button></li>
+        <li style="margin-top:2rem"><button onclick="doLogout()" style="color:var(--red)">← Log Out</button></li>
+      </ul>
+    </aside>
+    <main class="dash-main">
+      <div class="dash-welcome" id="dash-greet">Good morning, Jamie 👋</div>
+      <div class="dash-sub">Here's a summary of your NHS standing.</div>
+      <div id="tab-overview">
+        <div class="dash-cards">
+          <div class="dash-card"><div class="dash-card-label">Service Hours Logged</div><div class="dash-card-val red">24</div></div>
+          <div class="dash-card"><div class="dash-card-label">Hours Required</div><div class="dash-card-val">40</div></div>
+          <div class="dash-card"><div class="dash-card-label">Current GPA</div><div class="dash-card-val purple">3.95</div></div>
+          <div class="dash-card"><div class="dash-card-label">Dues Paid</div><div class="dash-card-val">✓</div></div>
+        </div>
+        <div class="dash-placeholder"><h3>Member Dashboard — Coming Soon</h3><p>Detailed records, charts, and activity feeds will appear here. This section is under development.</p></div>
+      </div>
+      <div id="tab-hours" style="display:none"><div class="dash-placeholder"><h3>Service Hours Log</h3><p>Your submitted and pending service hours will be tracked here.</p></div></div>
+      <div id="tab-dues" style="display:none"><div class="dash-placeholder"><h3>Dues &amp; Membership Status</h3><p>Payment history and membership standing details will appear here.</p></div></div>
+      <div id="tab-events" style="display:none"><div class="dash-placeholder"><h3>My Events</h3><p>Events you've registered for and attended will be listed here.</p></div></div>
+      <div id="tab-docs" style="display:none"><div class="dash-placeholder"><h3>Documents</h3><p>Forms, letters, and official NHS documents available for download.</p></div></div>
+      <div id="tab-profile" style="display:none"><div class="dash-placeholder"><h3>My Profile</h3><p>Update your contact information and account settings here.</p></div></div>
+    </main>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="inner-hero">
+    <div class="inner-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Home</span> › About NHS</div>
+      <h1>About <em>National Honor Society</em></h1>
+      <p>The National Honor Society is one of the oldest and most prestigious academic organizations in America, recognizing students who demonstrate excellence across four core pillars.</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="section-label">Our Mission</div>
+    <div class="section-title">Elevating Students, Strengthening Communities</div>
+    <p style="color:var(--gray);line-height:1.8;margin:1rem 0 2rem;font-size:1.02rem">The College Academy NHS chapter works to develop future leaders by fostering academic excellence, civic responsibility, and ethical character. Our members go beyond the classroom — they serve, lead, and inspire.</p>
+    <div class="section-label" style="margin-top:2rem">Eligibility</div>
+    <div class="section-title">Who Qualifies?</div>
+    <div class="pillars-grid" style="margin-top:1.5rem">
+      <div class="pillar-card"><div class="pillar-num">01</div><h3>GPA Requirement</h3><p>A cumulative GPA of 3.8 or higher at the time of application.</p></div>
+      <div class="pillar-card"><div class="pillar-num">02</div><h3>Class Standing</h3><p>Open to 10th, 11th, or 12th graders who have attended College Academy for at least one full semester.</p></div>
+      <div class="pillar-card"><div class="pillar-num">03</div><h3>Character</h3><p>Students must demonstrate ethical conduct both inside and outside the classroom.</p></div>
+      <div class="pillar-card"><div class="pillar-num">04</div><h3>Faculty Endorsement</h3><p>Two faculty recommendations are required as part of the application process.</p></div>
+    </div>
+    <button class="btn-primary" style="margin-top:2.5rem" onclick="showPage('login')">Apply via Member Portal</button>
+  </div>
+  <footer><strong>College Academy</strong> National Honor Society · All rights reserved © 2026–2027</footer>
+</div>
+
+<!-- PILLARS -->
+<div class="page" id="page-pillars">
+  <div class="inner-hero">
+    <div class="inner-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Home</span> › Four Pillars</div>
+      <h1>The <em>Four Pillars</em> of NHS</h1>
+      <p>Every NHS member is evaluated and expected to embody these four foundational principles throughout their membership.</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="pillars-grid">
+      <div class="pillar-card" style="border-top:4px solid var(--red)"><div style="font-size:2rem;margin-bottom:.75rem">📚</div><h3 style="font-size:18px;margin-bottom:.75rem">Scholarship</h3><p>Academic excellence is the foundation of NHS membership. Members must maintain a minimum cumulative GPA of 3.8 and demonstrate a love of learning.</p></div>
+      <div class="pillar-card" style="border-top:4px solid var(--purple)"><div style="font-size:2rem;margin-bottom:.75rem">🫶</div><h3 style="font-size:18px;margin-bottom:.75rem">Service</h3><p>Members contribute a minimum of 40 service hours per year to their community through approved initiatives and partnerships with local organizations.</p></div>
+      <div class="pillar-card" style="border-top:4px solid var(--red)"><div style="font-size:2rem;margin-bottom:.75rem">🏅</div><h3 style="font-size:18px;margin-bottom:.75rem">Leadership</h3><p>NHS members are expected to take on leadership roles in clubs, sports, student government, or the community — actively guiding others and driving positive change.</p></div>
+      <div class="pillar-card" style="border-top:4px solid var(--purple)"><div style="font-size:2rem;margin-bottom:.75rem">⭐</div><h3 style="font-size:18px;margin-bottom:.75rem">Character</h3><p>NHS members uphold integrity, treat others with respect, and consistently demonstrate ethical behavior in academic and personal settings.</p></div>
+    </div>
+  </div>
+  <footer><strong>College Academy</strong> National Honor Society · All rights reserved © 2026–2027</footer>
+</div>
+
+<!-- EVENTS -->
+<div class="page" id="page-events">
+  <div class="inner-hero">
+    <div class="inner-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Home</span> › Events</div>
+      <h1><em>Events</em> &amp; Calendar</h1>
+      <p>Stay informed about upcoming NHS meetings, service days, deadlines, and ceremonies.</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="panel">
+      <div class="panel-header"><h3>Spring 2027 Schedule</h3></div>
+      <div class="event-item"><div class="event-date-box"><div class="day">10</div><div class="mo">Apr</div></div><div class="event-info"><h4>General Member Meeting</h4><p>Room 204 · 3:30 PM – 4:15 PM · Attendance required</p></div></div>
+      <div class="event-item"><div class="event-date-box"><div class="day">14</div><div class="mo">Apr</div></div><div class="event-info"><h4>Induction RSVP Deadline</h4><p>Submit via Member Portal by midnight</p></div></div>
+      <div class="event-item"><div class="event-date-box"><div class="day">19</div><div class="mo">Apr</div></div><div class="event-info"><h4>Food Bank Service Day</h4><p>Second Harvest · 9:00 AM – 1:00 PM · 4 hours credit</p></div></div>
+      <div class="event-item"><div class="event-date-box"><div class="day">24</div><div class="mo">Apr</div></div><div class="event-info"><h4>Officer Election Voting</h4><p>Member Portal · Open 24 hours</p></div></div>
+      <div class="event-item"><div class="event-date-box" style="background:var(--purple)"><div class="day">2</div><div class="mo">May</div></div><div class="event-info"><h4>Spring Induction Ceremony ✦</h4><p>Main Auditorium · 6:30 PM · Formal attire required</p></div></div>
+      <div class="event-item"><div class="event-date-box"><div class="day">15</div><div class="mo">May</div></div><div class="event-info"><h4>Final Service Hour Submission</h4><p>All hours must be logged by 11:59 PM</p></div></div>
+    </div>
+  </div>
+  <footer><strong>College Academy</strong> National Honor Society · All rights reserved © 2026–2027</footer>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="inner-hero">
+    <div class="inner-hero-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Home</span> › Contact</div>
+      <h1><em>Contact</em> Our Advisors</h1>
+      <p>Have a question about your membership, hours, or the application process? Reach out to the NHS advisory team.</p>
+    </div>
+  </div>
+  <div class="content-section">
+    <div class="two-col" style="margin-bottom:2.5rem">
+      <div class="panel" style="padding:1.75rem">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:1.25rem">
+          <div style="width:52px;height:52px;border-radius:50%;background:var(--red-light);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--red);font-family:var(--font-display);flex-shrink:0">MR</div>
+          <div><div style="font-weight:600;font-size:15px">Ms. Rivera</div><div style="font-size:13px;color:var(--gray)">Lead NHS Faculty Advisor</div></div>
+        </div>
+        <p style="font-size:13px;color:var(--gray);line-height:1.7;margin-bottom:1rem">For questions about membership status, induction, officer positions, and chapter policies.</p>
+        <div style="font-size:13px;color:var(--purple);font-weight:500">📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d2bffca0bba4b7a0b392b1bdbebeb7b5b7b3b1b3b6b7bfabfcb7b6a7">[email&#160;protected]</a></div>
+        <div style="font-size:13px;color:var(--gray);margin-top:4px">🚪 Room 118 · Office Hours: M/W/F 3–4 PM</div>
+      </div>
+      <div class="panel" style="padding:1.75rem">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:1.25rem">
+          <div style="width:52px;height:52px;border-radius:50%;background:var(--purple-light);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--purple);font-family:var(--font-display);flex-shrink:0">DK</div>
+          <div><div style="font-weight:600;font-size:15px">Mr. Kim</div><div style="font-size:13px;color:var(--gray)">Co-Advisor &amp; Service Coordinator</div></div>
+        </div>
+        <p style="font-size:13px;color:var(--gray);line-height:1.7;margin-bottom:1rem">For service hour approvals, volunteer event coordination, and community partnership inquiries.</p>
+        <div style="font-size:13px;color:var(--purple);font-weight:500">📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1e7a307577735e7d7172727b797b7f7d7f7a7b7367307b7a6b">[email&#160;protected]</a></div>
+        <div style="font-size:13px;color:var(--gray);margin-top:4px">🚪 Room 221 · Office Hours: T/Th 3–4:30 PM</div>
+      </div>
+    </div>
+    <div class="panel" style="padding:1.75rem">
+      <h3 style="font-size:16px;font-weight:600;margin-bottom:1.25rem;color:var(--dark)">Send a Message</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+        <div class="form-group" style="margin:0"><label>Your Name</label><input type="text" placeholder="First Last"></div>
+        <div class="form-group" style="margin:0"><label>Student ID</label><input type="text" placeholder="CA-2026-XXXX"></div>
+      </div>
+      <div class="form-group"><label>Subject</label><input type="text" placeholder="e.g. Service Hours Question"></div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Type your message here…"></textarea></div>
+      <button class="btn-primary">Send Message</button>
+    </div>
+  </div>
+  <footer><strong>College Academy</strong> National Honor Society · All rights reserved © 2026–2027</footer>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  let loggedIn = false;
+
+  function showPage(name) {
+    if (name === 'dashboard' && !loggedIn) { name = 'login'; }
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+
+    const map = { home:'nl-home', about:'nl-about', pillars:'nl-pillars', events:'nl-events', contact:'nl-contact' };
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    if (map[name]) document.getElementById(map[name]).classList.add('active');
+
+    const btn = document.getElementById('nav-login-btn');
+    if (loggedIn) { btn.textContent = 'My Dashboard'; btn.onclick = () => showPage('dashboard'); }
+    else { btn.textContent = 'Student Login'; btn.onclick = () => showPage('login'); }
+    window.scrollTo(0, 0);
+  }
+
+  function doLogin() {
+    const id = document.getElementById('login-id').value.trim();
+    const pw = document.getElementById('login-pw').value.trim();
+    const err = document.getElementById('login-error');
+    const suc = document.getElementById('login-success');
+    err.style.display = 'none'; suc.style.display = 'none';
+    if (!id || !pw) { err.textContent = 'Please enter both your Student ID and password.'; err.style.display = 'block'; return; }
+    suc.style.display = 'block';
+    const part = id.split('-').pop() || 'Member';
+    const initials = part.length >= 2 ? part.slice(0,2).toUpperCase() : 'CA';
+    setTimeout(() => {
+      loggedIn = true;
+      document.getElementById('dash-initials').textContent = initials;
+      document.getElementById('dash-name').textContent = 'Student ' + part;
+      const h = new Date().getHours();
+      const g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+      document.getElementById('dash-greet').textContent = g + ', ' + part + ' 👋';
+      showPage('dashboard');
+    }, 900);
+  }
+
+  function doLogout() {
+    loggedIn = false;
+    document.getElementById('login-id').value = '';
+    document.getElementById('login-pw').value = '';
+    document.getElementById('login-error').style.display = 'none';
+    document.getElementById('login-success').style.display = 'none';
+    showPage('home');
+  }
+
+  function switchTab(btn, tabId) {
+    document.querySelectorAll('.sidebar-nav button').forEach(b => b.classList.remove('active-tab'));
+    btn.classList.add('active-tab');
+    ['tab-overv
